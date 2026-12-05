@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Sheet Metal Bend Allowance &amp; Bend Deduction Calculator (mm / inch) | Ningbo Shitu</title>
+  <meta name="description" content="Free online sheet metal bend allowance, bend deduction, outside setback &amp; flat pattern length calculator with K-factor presets for 304 stainless steel, SPCC cold-rolled steel, and 5052 aluminum. Direct OEM fabrication in Ningbo, China." />
+  <link rel="canonical" href="https://hujianhua.shop/sheet-metal-bend-calculator" />
+  <meta property="og:title" content="Free Sheet Metal Bend Allowance &amp; Bend Deduction Calculator | Ningbo Shitu" />
+  <meta property="og:description" content="Calculate Bend Allowance (BA), Bend Deduction (BD), Outside Setback (OSSB), and Flat Blank Length instantly in mm or inches—no signup required." />
+  <meta property="og:url" content="https://hujianhua.shop/sheet-metal-bend-calculator" />
+  <meta property="og:image" content="https://hujianhua.shop/images/cnc-bending.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sheet Metal Bend Allowance & Bend Deduction Calculator",
+    "url": "https://hujianhua.shop/sheet-metal-bend-calculator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "Ningbo Shitu Machinery",
+      "url": "https://hujianhua.shop",
+      "email": "1783767113@qq.com",
+      "telephone": "+86-137-7702-1889"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --slate: #1e3a5f;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand span { color: #fbbf24; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.9rem; }
+    .nav-links a:hover, .nav-links a.active { color: #fbbf24; }
+    .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn-nav:hover { background: var(--accent-hover); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 2.08rem;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 860px;
+    }
+
+    /* Calculator Workspace */
+    .calc-section { padding: 40px 0 56px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.06);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 {
+      font-size: 1.22rem;
+      color: var(--navy);
+      margin: 0;
+      text-align: left;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid #cbd5e1;
+    }
+    .unit-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .unit-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .preset-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    /* Results Cards */
+    .res-primary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .res-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .res-card.highlight {
+      background: #0f2942;
+      color: #ffffff;
+      border-color: #0f2942;
+    }
+    .res-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .res-card.highlight .res-label { color: #fbbf24; }
+    .res-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .res-card.highlight .res-val { color: #ffffff; }
+    .res-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .res-card.highlight .res-sub { color: #cbd5e1; }
+
+    /* SVG Bend Diagram */
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-copy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: var(--slate); }
+    .btn-quote-inline {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .btn-quote-inline:hover { background: var(--accent-hover); }
+
+    section { padding: 54px 0; }
+    section.alt { background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2.sec-title {
+      font-size: 1.68rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .sec-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 32px;
+      font-size: 1rem;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .f-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .f-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+    .formula-code {
+      display: block;
+      background: #f1f5f9;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #0f2942;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+    .f-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .faq-item h3 { color: var(--navy); font-size: 1.03rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--text-muted); font-size: 0.93rem; }
+
+    .rfq-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .rfq-info h2 { color: #fff; text-align: left; margin-bottom: 12px; font-size: 1.62rem; }
+    .rfq-info p { color: #cbd5e1; margin-bottom: 18px; font-size: 0.95rem; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; }
+    .contact-list strong { color: #fbbf24; }
+    .rfq-form {
+      background: #fff;
+      color: var(--text-main);
+      padding: 24px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .rfq-form input, .rfq-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .rfq-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rfq-form button:hover { background: var(--accent-hover); }
+
+    footer {
+      background: #091929;
+      color: #94a3b8;
+      padding: 30px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 920px) {
+      .calc-grid, .rfq-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-grid, .res-primary-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.68rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-bar">
+    <a href="/" class="brand">Ningbo <span>Shitu</span> Machinery</a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/sheet-metal-bend-calculator" class="active">Bend Calculator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/smokeless-fire-pits">Smokeless Fire Pits</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="#rfq" class="btn-nav">Upload CAD for Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Free Engineering Tool · Instant Metric &amp; Imperial Output</span>
+      <h1>Sheet Metal Bend Allowance &amp; Bend Deduction Calculator</h1>
+      <p class="hero-sub">
+        Compute Bend Allowance (BA), Bend Deduction (BD), Outside Setback (OSSB), and Flat Blank Length instantly in millimeters or inches. Built for mechanical engineers, CAD designers, and sheet metal buyers—no signup or login required.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="calc-section">
+    <div class="container calc-grid">
+      <!-- Left: Inputs -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>1. Bending Parameters</h2>
+          <div class="unit-toggle" role="group" aria-label="Unit switcher">
+            <button type="button" class="unit-btn active" id="btn-mm" onclick="setUnit('mm')">Metric (mm)</button>
+            <button type="button" class="unit-btn" id="btn-in" onclick="setUnit('in')">Imperial (in)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="materialPreset">Material &amp; Air-Bending K-Factor Preset</label>
+            <select id="materialPreset" onchange="applyMaterialPreset()">
+              <option value="0.44">304 / 316 Stainless Steel (Air Bending · K = 0.44)</option>
+              <option value="0.40" selected>Cold-Rolled Steel SPCC / Q235 (Air Bending · K = 0.40)</option>
+              <option value="0.38">5052 / 6061 Soft Aluminum (Air Bending · K = 0.38)</option>
+              <option value="0.33">Soft Copper / Brass (Air Bending · K = 0.33)</option>
+              <option value="0.50">Bottoming / Coining Tight Radius (K = 0.50)</option>
+              <option value="custom">Custom K-Factor (Manual Input)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="thickness">Sheet Thickness (T) <span class="hint" id="lbl-t">[mm]</span></label>
+            <input type="number" id="thickness" value="2.0" step="0.1" min="0.01" oninput="calculateBend()" />
+          </div>
+
+          <div class="form-group">
+            <label for="radius">Inside Bend Radius (R) <span class="hint" id="lbl-r">[mm]</span></label>
+            <input type="number" id="radius" value="2.0" step="0.1" min="0" oninput="calculateBend()" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" onclick="setRadiusRatio(1)">R = 1×T</button>
+              <button type="button" class="preset-chip" onclick="setRadiusRatio(1.5)">R = 1.5×T</button>
+              <button type="button" class="preset-chip" onclick="setRadiusRatio(2)">R = 2×T</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="angle">Bend Angle (A) <span class="hint">[degrees · 1°–179°]</span></label>
+            <input type="number" id="angle" value="90" step="1" min="1" max="179" oninput="calculateBend()" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" onclick="setAngle(45)">45°</button>
+              <button type="button" class="preset-chip" onclick="setAngle(90)">90°</button>
+              <button type="button" class="preset-chip" onclick="setAngle(120)">120°</button>
+              <button type="button" class="preset-chip" onclick="setAngle(135)">135°</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kfactor">K-Factor (K) <span class="hint">[0.20 – 0.50]</span></label>
+            <input type="number" id="kfactor" value="0.40" step="0.01" min="0.1" max="0.6" oninput="onManualK()" />
+          </div>
+
+          <div class="form-group">
+            <label for="leg1">Outside Flange Leg 1 (L1) <span class="hint" id="lbl-l1">[mm]</span></label>
+            <input type="number" id="leg1" value="50" step="0.5" min="0" oninput="calculateBend()" />
+          </div>
+
+          <div class="form-group">
+            <label for="leg2">Outside Flange Leg 2 (L2) <span class="hint" id="lbl-l2">[mm]</span></label>
+            <input type="number" id="leg2" value="30" step="0.5" min="0" oninput="calculateBend()" />
+          </div>
+
+          <div class="form-group full">
+            <label for="numBends">Number of Identical Bends <span class="hint">(For multi-bend channels / U-brackets)</span></label>
+            <input type="number" id="numBends" value="1" step="1" min="1" max="20" oninput="calculateBend()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Results -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>2. Calculated Flat Pattern Results</h2>
+          <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;" id="veeTip">Recommended V-Die: 16 mm</span>
+        </div>
+
+        <div class="res-primary-grid">
+          <div class="res-card highlight">
+            <div class="res-label">Bend Allowance (BA)</div>
+            <div class="res-val" id="resBA">4.398 mm</div>
+            <div class="res-sub">Arc length along neutral axis</div>
+          </div>
+          <div class="res-card highlight">
+            <div class="res-label">Bend Deduction (BD)</div>
+            <div class="res-val" id="resBD">3.602 mm</div>
+            <div class="res-sub">Subtract from L1 + L2 outside dims</div>
+          </div>
+          <div class="res-card">
+            <div class="res-label">Outside Setback (OSSB)</div>
+            <div class="res-val" id="resOSSB">4.000 mm</div>
+            <div class="res-sub">Tangent point to virtual sharp apex</div>
+          </div>
+          <div class="res-card">
+            <div class="res-label">Flat Blank Length</div>
+            <div class="res-val" id="resFlat">76.398 mm</div>
+            <div class="res-sub" id="resFlatSub">L1 + L2 − (1 × BD)</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Engineering Diagram -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet metal bend allowance and outside setback cross-section diagram">
+            <rect x="0" y="0" width="420" height="195" fill="#f8fafc" rx="8" />
+            <!-- Outer Flange L1 (horizontal base) -->
+            <path d="M 55 145 L 220 145 A 45 45 0 0 0 265 100 L 265 30 L 243 30 L 243 100 A 23 23 0 0 1 220 123 L 55 123 Z" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+            <!-- Neutral Axis Dashed Arc -->
+            <path d="M 55 135 L 220 135 A 35 35 0 0 0 255 100 L 255 30" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,4" />
+            <!-- Virtual Sharp Apex Extension Lines -->
+            <line x1="220" y1="145" x2="265" y2="145" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,3" />
+            <line x1="265" y1="100" x2="265" y2="145" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,3" />
+            <circle cx="265" cy="145" r="3.5" fill="#d97706" />
+            <!-- Labels -->
+            <text x="125" y="164" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942" id="svgL1">L1 = 50 mm</text>
+            <text x="276" y="75" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942" id="svgL2">L2 = 30 mm</text>
+            <text x="225" y="164" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#b45309" id="svgOSSB">OSSB</text>
+            <text x="182" y="108" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942" id="svgR">R</text>
+            <text x="24" y="138" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942" id="svgT">T</text>
+            <text x="275" y="149" font-family="sans-serif" font-size="10" fill="#475569">Virtual Apex</text>
+            <text x="120" y="24" font-family="sans-serif" font-size="11" font-weight="bold" fill="#d97706" id="svgAngle">Bend Angle A = 90° | Neutral Axis (K)</text>
+          </svg>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-copy" onclick="copySummary()" id="copyBtn">Copy Calculation Summary</button>
+          <a href="#rfq" class="btn-quote-inline" onclick="prefillQuote()">Send Specs for CNC Bending Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standard Formulas Reference -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="sec-title">Standard Sheet Metal Bending Formulas Used</h2>
+      <p class="sec-lead">
+        All outputs follow standard industry air-bending geometry used across SolidWorks, Inventor, AutoCAD, and CNC press brake controllers.
+      </p>
+      <div class="formula-grid">
+        <div class="f-card">
+          <h3>1. Bend Allowance (BA)</h3>
+          <code class="formula-code">BA = &pi; &times; (A / 180) &times; (R + K &times; T)</code>
+          <p>Measures the true arc length of the neutral axis inside the bend zone, where <strong>A</strong> is the bend angle in degrees, <strong>R</strong> is inside radius, <strong>T</strong> is sheet thickness, and <strong>K</strong> is the neutral axis shift factor.</p>
+        </div>
+        <div class="f-card">
+          <h3>2. Outside Setback (OSSB)</h3>
+          <code class="formula-code">OSSB = tan(A / 2) &times; (R + T)</code>
+          <p>Distance from the bend tangent point to the theoretical outer sharp corner apex. Valid for both acute (&lt;90°), right (90°), and obtuse (&gt;90°) bends.</p>
+        </div>
+        <div class="f-card">
+          <h3>3. Bend Deduction (BD) &amp; Flat Length</h3>
+          <code class="formula-code">BD = 2 &times; OSSB &minus; BA<br>Flat Length = L1 + L2 &minus; BD</code>
+          <p>Amount subtracted from the sum of two outside flange dimensions (L1 + L2) to obtain the exact laser-cut flat blank length prior to press-brake forming.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- K-Factor & V-Die Reference Table -->
+  <section>
+    <div class="container">
+      <h2 class="sec-title">Workshop K-Factor &amp; Press Brake V-Die Reference Chart</h2>
+      <p class="sec-lead">
+        Typical air-bending K-factors and lower V-die openings used in our Ningbo CNC hydraulic press brake department (holding standard forming tolerances within <strong>±0.1 mm</strong>).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sheet Material</th>
+              <th>Typical Thickness (T)</th>
+              <th>Recommended V-Die Opening</th>
+              <th>Natural Air-Bend Inside Radius (R)</th>
+              <th>Typical K-Factor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cold-Rolled Steel (SPCC / Q235)</strong></td>
+              <td>0.8 mm – 6.0 mm</td>
+              <td>6×T to 8×T</td>
+              <td>~1.0×T to 1.3×T</td>
+              <td>0.38 – 0.42</td>
+            </tr>
+            <tr>
+              <td><strong>304 / 316 Stainless Steel</strong></td>
+              <td>0.8 mm – 5.0 mm</td>
+              <td>8×T to 10×T</td>
+              <td>~1.3×T to 1.6×T</td>
+              <td>0.42 – 0.46</td>
+            </tr>
+            <tr>
+              <td><strong>5052-H32 Aluminum Alloy</strong></td>
+              <td>1.0 mm – 6.0 mm</td>
+              <td>6×T to 8×T</td>
+              <td>~0.8×T to 1.2×T</td>
+              <td>0.35 – 0.40</td>
+            </tr>
+            <tr>
+              <td><strong>Galvanized Steel (SGCC / SECC)</strong></td>
+              <td>0.8 mm – 3.0 mm</td>
+              <td>6×T to 8×T</td>
+              <td>~1.0×T to 1.2×T</td>
+              <td>0.38 – 0.42</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering FAQ -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="sec-title">Frequently Asked Questions — Sheet Metal Bend Allowance</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q1: What is the difference between Bend Allowance (BA) and Bend Deduction (BD)?</h3>
+          <p><strong>Bend Allowance (BA)</strong> is added to the two flat inside leg lengths (measured to the bend tangent lines), whereas <strong>Bend Deduction (BD)</strong> is subtracted from the two outside flange dimensions (measured to the virtual sharp corner). Both yield the exact same flat blank length.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q2: How do I enter the Bend Angle (A) for obtuse or acute bends?</h3>
+          <p>Enter the included angle of bend deflection (how far the sheet is bent from flat): for a standard 90° right-angle bracket, enter <strong>90°</strong>; for a gentle 135° open flange (45° deflection from flat), enter <strong>45°</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q3: Can Ningbo Shitu Machinery fabricate our bent sheet metal parts directly from STEP or DXF files?</h3>
+          <p>Yes. Send your 3D STEP/IGES models or 2D DXF/PDF drawings to our engineering team. We verify K-factor compensation against our actual press-brake V-die tooling so finished parts hold <strong>±0.1 mm</strong> dimensional accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Factory RFQ -->
+  <section id="rfq">
+    <div class="container">
+      <div class="rfq-box">
+        <div class="rfq-info">
+          <h2>Need Custom CNC Laser Cutting &amp; Press Brake Bending?</h2>
+          <p>Upload or email your STEP, DXF, or PDF drawings for custom sheet metal brackets, enclosures, and welded assemblies. Direct OEM manufacturing from Ningbo, China to North America, Europe, Japan, Australia &amp; worldwide.</p>
+          <ul class="contact-list">
+            <li><strong>Source Factory:</strong> Ningbo Shitu Machinery (Fenghua, Ningbo, Zhejiang, China)</li>
+            <li><strong>Direct Email:</strong> <a href="mailto:1783767113@qq.com">1783767113@qq.com</a></li>
+            <li><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/8613777021889" target="_blank" rel="noopener">+86 137 7702 1889</a></li>
+            <li><strong>Bending &amp; Cutting Tolerance:</strong> Standard ±0.1 mm (Custom Sheet Metal &amp; Enclosures)</li>
+          </ul>
+        </div>
+        <form class="rfq-form" action="mailto:1783767113@qq.com" method="post" enctype="text/plain">
+          <strong style="font-size: 1.08rem; color: var(--navy);">Submit Sheet Metal Bending RFQ</strong>
+          <input type="text" name="Company_Name" placeholder="Your Name / Company Name *" required />
+          <input type="email" name="Business_Email" placeholder="Business Email *" required />
+          <input type="text" name="Destination_and_Qty" placeholder="Destination Country &amp; Estimated Qty (e.g., Germany / USA)" required />
+          <textarea id="quoteDetails" name="Project_Details" rows="4" placeholder="Describe material, thickness, bend angle, or attach STEP/DXF drawings via email..."></textarea>
+          <button type="submit">Send Inquiry to Factory</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; 2026 Ningbo Shitu Machinery (hujianhua.shop). Direct Factory Export to North America, Europe, Asia-Pacific, Australia &amp; Middle East.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/sheet-metal-bend-calculator">Bend Calculator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/smokeless-fire-pits">Smokeless Fire Pits</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentUnit = 'mm';
+
+  function setUnit(unit) {
+    if (unit === currentUnit) return;
+    const factor = unit === 'in' ? (1 / 25.4) : 25.4;
+    const dec = unit === 'in' ? 4 : 2;
+    ['thickness', 'radius', 'leg1', 'leg2'].forEach(id => {
+      const el = document.getElementById(id);
+      const val = parseFloat(el.value);
+      if (!isNaN(val)) {
+        el.value = (val * factor).toFixed(dec);
+      }
+      el.step = unit === 'in' ? '0.005' : '0.1';
+    });
+    currentUnit = unit;
+    document.getElementById('btn-mm').classList.toggle('active', unit === 'mm');
+    document.getElementById('btn-in').classList.toggle('active', unit === 'in');
+    const tag = '[' + unit + ']';
+    document.getElementById('lbl-t').textContent = tag;
+    document.getElementById('lbl-r').textContent = tag;
+    document.getElementById('lbl-l1').textContent = tag;
+    document.getElementById('lbl-l2').textContent = tag;
+    calculateBend();
+  }
+
+  function applyMaterialPreset() {
+    const sel = document.getElementById('materialPreset').value;
+    if (sel !== 'custom') {
+      document.getElementById('kfactor').value = parseFloat(sel).toFixed(2);
+      calculateBend();
+    }
+  }
+
+  function onManualK() {
+    document.getElementById('materialPreset').value = 'custom';
+    calculateBend();
+  }
+
+  function setRadiusRatio(mult) {
+    const t = parseFloat(document.getElementById('thickness').value) || 0;
+    const dec = currentUnit === 'in' ? 4 : 2;
+    document.getElementById('radius').value = (t * mult).toFixed(dec);
+    calculateBend();
+  }
+
+  function setAngle(deg) {
+    document.getElementById('angle').value = deg;
+    calculateBend();
+  }
+
+  function calculateBend() {
+    const T = Math.max(0, parseFloat(document.getElementById('thickness').value) || 0);
+    const R = Math.max(0, parseFloat(document.getElementById('radius').value) || 0);
+    let A = parseFloat(document.getElementById('angle').value) || 90;
+    if (A < 1) A = 1;
+    if (A > 179) A = 179;
+    const K = Math.max(0, parseFloat(document.getElementById('kfactor').value) || 0.40);
+    const L1 = Math.max(0, parseFloat(document.getElementById('leg1').value) || 0);
+    const L2 = Math.max(0, parseFloat(document.getElementById('leg2').value) || 0);
+    const N = Math.max(1, parseInt(document.getElementById('numBends').value, 10) || 1);
+
+    const rad = (A * Math.PI) / 180;
+    const halfRad = rad / 2;
+
+    // BA = pi * (A / 180) * (R + K * T)
+    const BA = rad * (R + K * T);
+    // OSSB = tan(A / 2) * (R + T)
+    const OSSB = Math.tan(halfRad) * (R + T);
+    // BD = 2 * OSSB - BA
+    const BD = 2 * OSSB - BA;
+    // Flat Blank Length = L1 + L2 - N * BD
+    const flatLen = L1 + L2 - N * BD;
+
+    const dec = currentUnit === 'in' ? 4 : 3;
+    const u = ' ' + currentUnit;
+
+    document.getElementById('resBA').textContent = BA.toFixed(dec) + u;
+    document.getElementById('resBD').textContent = BD.toFixed(dec) + u;
+    document.getElementById('resOSSB').textContent = OSSB.toFixed(dec) + u;
+    document.getElementById('resFlat').textContent = flatLen.toFixed(dec) + u;
+    document.getElementById('resFlatSub').textContent = `L1 + L2 − (${N} × BD)`;
+
+    // Recommended V-Die (approx 8 * T)
+    const vDie = (T * 8).toFixed(currentUnit === 'in' ? 3 : 1);
+    document.getElementById('veeTip').textContent = `Recommended V-Die: ~${vDie} ${currentUnit}`;
+
+    // Update SVG labels
+    const sDec = currentUnit === 'in' ? 3 : 1;
+    document.getElementById('svgL1').textContent = `L1 = ${L1.toFixed(sDec)} ${currentUnit}`;
+    document.getElementById('svgL2').textContent = `L2 = ${L2.toFixed(sDec)} ${currentUnit}`;
+    document.getElementById('svgOSSB').textContent = `OSSB=${OSSB.toFixed(sDec)}`;
+    document.getElementById('svgR').textContent = `R=${R.toFixed(sDec)}`;
+    document.getElementById('svgT').textContent = `T=${T.toFixed(sDec)}`;
+    document.getElementById('svgAngle').textContent = `Angle A = ${A}° | K = ${K.toFixed(2)}`;
+  }
+
+  function getSummaryText() {
+    const T = document.getElementById('thickness').value;
+    const R = document.getElementById('radius').value;
+    const A = document.getElementById('angle').value;
+    const K = document.getElementById('kfactor').value;
+    const L1 = document.getElementById('leg1').value;
+    const L2 = document.getElementById('leg2').value;
+    const N = document.getElementById('numBends').value;
+    const BA = document.getElementById('resBA').textContent;
+    const BD = document.getElementById('resBD').textContent;
+    const OSSB = document.getElementById('resOSSB').textContent;
+    const flat = document.getElementById('resFlat').textContent;
+    return [
+      `Sheet Metal Bend Calculation (hujianhua.shop/sheet-metal-bend-calculator):`,
+      `- Thickness (T): ${T} ${currentUnit}, Inside Radius (R): ${R} ${currentUnit}, Angle (A): ${A} deg, K-Factor: ${K}`,
+      `- Outside Flanges: L1 = ${L1} ${currentUnit}, L2 = ${L2} ${currentUnit}, Bends: ${N}`,
+      `- Bend Allowance (BA): ${BA} | Bend Deduction (BD): ${BD} | OSSB: ${OSSB}`,
+      `- Calculated Flat Blank Length: ${flat}`
+    ].join('\n');
+  }
+
+  function copySummary() {
+    const txt = getSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = 'Copy Calculation Summary'; }, 2000);
+      });
+    }
+  }
+
+  function prefillQuote() {
+    document.getElementById('quoteDetails').value = getSummaryText();
+  }
+
+  calculateBend();
+</script>
+</body>
+</html>
