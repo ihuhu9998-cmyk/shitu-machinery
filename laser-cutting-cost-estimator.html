@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Sheet Metal Laser Cutting Cost Estimator &amp; Flat Weight Calculator | Ningbo Shitu</title>
+  <meta name="description" content="Free online sheet metal laser cutting cost estimator and blank weight calculator (mm / inch). Estimate part weight, cutting perimeter time, and reference OEM batch cost for 304 stainless steel, SPCC steel, and 5052 aluminum." />
+  <link rel="canonical" href="https://hujianhua.shop/laser-cutting-cost-estimator" />
+  <meta property="og:title" content="Free Sheet Metal Laser Cutting Cost Estimator &amp; Weight Calculator | Ningbo Shitu" />
+  <meta property="og:description" content="Instant online sheet metal laser cutting cost reference, part weight calculator, and CAD quote tool for 304 stainless, carbon steel &amp; aluminum—no signup required." />
+  <meta property="og:url" content="https://hujianhua.shop/laser-cutting-cost-estimator" />
+  <meta property="og:image" content="https://hujianhua.shop/images/custom-sheet-metal-parts.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sheet Metal Laser Cutting Cost Estimator & Blank Weight Calculator",
+    "url": "https://hujianhua.shop/laser-cutting-cost-estimator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "Ningbo Shitu Machinery",
+      "url": "https://hujianhua.shop",
+      "email": "1783767113@qq.com",
+      "telephone": "+86-137-7702-1889"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --slate: #1e3a5f;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand span { color: #fbbf24; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.9rem; }
+    .nav-links a:hover, .nav-links a.active { color: #fbbf24; }
+    .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn-nav:hover { background: var(--accent-hover); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 2.08rem;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 880px;
+    }
+
+    /* Estimator Workspace */
+    .calc-section { padding: 40px 0 56px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.06);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 {
+      font-size: 1.22rem;
+      color: var(--navy);
+      margin: 0;
+      text-align: left;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid #cbd5e1;
+    }
+    .unit-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .unit-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .preset-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    /* Results Cards */
+    .res-primary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .res-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .res-card.highlight {
+      background: #0f2942;
+      color: #ffffff;
+      border-color: #0f2942;
+    }
+    .res-label {
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .res-card.highlight .res-label { color: #fbbf24; }
+    .res-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .res-card.highlight .res-val { color: #ffffff; }
+    .res-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .res-card.highlight .res-sub { color: #cbd5e1; }
+
+    .breakdown-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .disclaimer-note {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-copy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: var(--slate); }
+    .btn-quote-inline {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .btn-quote-inline:hover { background: var(--accent-hover); }
+
+    section { padding: 54px 0; }
+    section.alt { background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2.sec-title {
+      font-size: 1.68rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .sec-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 32px;
+      font-size: 1rem;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .f-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .f-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+    .f-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .faq-item h3 { color: var(--navy); font-size: 1.03rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--text-muted); font-size: 0.93rem; }
+
+    .rfq-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .rfq-info h2 { color: #fff; text-align: left; margin-bottom: 12px; font-size: 1.62rem; }
+    .rfq-info p { color: #cbd5e1; margin-bottom: 18px; font-size: 0.95rem; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; }
+    .contact-list strong { color: #fbbf24; }
+    .rfq-form {
+      background: #fff;
+      color: var(--text-main);
+      padding: 24px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .rfq-form input, .rfq-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .rfq-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rfq-form button:hover { background: var(--accent-hover); }
+
+    footer {
+      background: #091929;
+      color: #94a3b8;
+      padding: 30px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 920px) {
+      .calc-grid, .rfq-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-grid, .res-primary-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.68rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-bar">
+    <a href="/" class="brand">Ningbo <span>Shitu</span> Machinery</a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/laser-cutting-cost-estimator" class="active">Laser Cost Estimator</a>
+      <a href="/sheet-metal-bend-calculator">Bend Calculator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/smokeless-fire-pits">Smokeless Fire Pits</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="#rfq" class="btn-nav">Upload DXF / STEP</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Free B2B Sourcing &amp; Engineering Estimator · No Signup</span>
+      <h1>Sheet Metal Laser Cutting Cost Estimator &amp; Flat Weight Calculator</h1>
+      <p class="hero-sub">
+        Estimate flat blank weight, total batch shipping weight, fiber laser cutting path length, and indicative OEM factory unit cost ranges in seconds. Built for hardware buyers, mechanical engineers, and custom enclosure designers—no registration required.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Estimator -->
+  <section class="calc-section">
+    <div class="container calc-grid">
+      <!-- Left: Inputs -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>1. Part Dimensions &amp; Batch Specs</h2>
+          <div class="unit-toggle" role="group" aria-label="Unit switcher">
+            <button type="button" class="unit-btn active" id="btn-mm" onclick="setUnit('mm')">Metric (mm / kg)</button>
+            <button type="button" class="unit-btn" id="btn-in" onclick="setUnit('in')">Imperial (in / lb)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="material">Sheet Metal Material Grade</label>
+            <select id="material" onchange="estimateLaser()">
+              <option value="spcc" selected>Cold-Rolled Steel (SPCC / Q235) · 7.85 g/cm³</option>
+              <option value="sgcc">Galvanized Steel (SGCC / SECC) · 7.85 g/cm³</option>
+              <option value="ss304">304 Stainless Steel (SUS304) · 7.93 g/cm³</option>
+              <option value="ss316">316 Marine Stainless Steel (SUS316) · 7.98 g/cm³</option>
+              <option value="al5052">5052 / 6061 Aluminum Alloy · 2.70 g/cm³</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="length">Flat Blank Length (L) <span class="hint" id="lbl-l">[mm]</span></label>
+            <input type="number" id="length" value="300" step="1" min="1" oninput="estimateLaser()" />
+          </div>
+
+          <div class="form-group">
+            <label for="width">Flat Blank Width (W) <span class="hint" id="lbl-w">[mm]</span></label>
+            <input type="number" id="width" value="200" step="1" min="1" oninput="estimateLaser()" />
+          </div>
+
+          <div class="form-group">
+            <label for="thickness">Sheet Thickness (T) <span class="hint" id="lbl-t">[mm]</span></label>
+            <input type="number" id="thickness" value="2.0" step="0.1" min="0.2" oninput="estimateLaser()" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" onclick="setThick(1.0)">1.0 mm</button>
+              <button type="button" class="preset-chip" onclick="setThick(1.5)">1.5 mm</button>
+              <button type="button" class="preset-chip" onclick="setThick(2.0)">2.0 mm</button>
+              <button type="button" class="preset-chip" onclick="setThick(3.0)">3.0 mm</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cutouts">Internal Holes / Slots Count <span class="hint">(Pierces)</span></label>
+            <input type="number" id="cutouts" value="8" step="1" min="0" max="500" oninput="estimateLaser()" />
+          </div>
+
+          <div class="form-group">
+            <label for="bends">CNC Press-Brake Bends <span class="hint">(0 = flat laser only)</span></label>
+            <input type="number" id="bends" value="2" step="1" min="0" max="30" oninput="estimateLaser()" />
+          </div>
+
+          <div class="form-group">
+            <label for="finish">Surface Finishing</label>
+            <select id="finish" onchange="estimateLaser()">
+              <option value="none" selected>Raw / Deburred Edge Only</option>
+              <option value="brush">Brushed Hairline Finish</option>
+              <option value="powder">Electrostatic Powder Coating (RAL)</option>
+              <option value="anodize">Anodizing / Zinc Plating</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="qty">Order Quantity (Pieces)</label>
+            <input type="number" id="qty" value="200" step="10" min="1" oninput="estimateLaser()" />
+            <div class="preset-row">
+              <button type="button" class="preset-chip" onclick="setQty(10)">10 pcs (Prototype)</button>
+              <button type="button" class="preset-chip" onclick="setQty(100)">100 pcs</button>
+              <button type="button" class="preset-chip" onclick="setQty(500)">500 pcs</button>
+              <button type="button" class="preset-chip" onclick="setQty(2000)">2,000 pcs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Estimates -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>2. Weight &amp; Budgetary Cost Estimate</h2>
+          <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Tolerance: ±0.1 mm</span>
+        </div>
+
+        <div class="res-primary-grid">
+          <div class="res-card highlight">
+            <div class="res-label">Indicative Unit Range (USD)</div>
+            <div class="res-val" id="resUnitCost">$2.53 – $3.27</div>
+            <div class="res-sub" id="resUnitSub">Ex-works / FOB reference at 200 pcs</div>
+          </div>
+          <div class="res-card highlight">
+            <div class="res-label">Single Part Net Weight</div>
+            <div class="res-val" id="resPartWt">0.942 kg</div>
+            <div class="res-sub" id="resTotalWt">Batch Total: 188.4 kg (200 pcs)</div>
+          </div>
+          <div class="res-card">
+            <div class="res-label">Flat Blank Area</div>
+            <div class="res-val" id="resArea">0.0600 m²</div>
+            <div class="res-sub" id="resPerim">Est. Cut Path: ~1,160 mm</div>
+          </div>
+          <div class="res-card">
+            <div class="res-label">Indicative Batch Subtotal</div>
+            <div class="res-val" id="resBatchCost">$505 – $655</div>
+            <div class="res-sub">Includes material nesting &amp; setup</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box">
+          <div class="breakdown-row">
+            <span>Raw Sheet Material Share (with kerf/scrap allowance):</span>
+            <strong id="bdMat">~54%</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Fiber Laser Cutting &amp; Piercing Time Share:</span>
+            <strong id="bdCut">~29%</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>CNC Bending, Hardware &amp; Surface Finish Share:</span>
+            <strong id="bdOps">~17%</strong>
+          </div>
+        </div>
+
+        <div class="disclaimer-note">
+          <strong>Engineering Note:</strong> Online figures are planning estimates based on standard rectangular blank nesting. Upload your DXF/STEP file below for an exact factory quotation based on true contour path and sheet utilization.
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-copy" onclick="copyEstimate()" id="copyBtn">Copy Estimate Summary</button>
+          <a href="#rfq" class="btn-quote-inline" onclick="prefillQuote()">Get Exact CAD / DXF Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost Drivers Explanation -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="sec-title">What Drives Custom Laser Cutting &amp; Sheet Metal Pricing?</h2>
+      <p class="sec-lead">
+        Understanding the four main cost factors helps engineers optimize DXF flat patterns to cut unit costs before mass production.
+      </p>
+      <div class="formula-grid">
+        <div class="f-card">
+          <h3>1. Sheet Nesting &amp; Material Utilization</h3>
+          <p>Standard sheet sizes (1250×2500 mm or 1500×3000 mm) govern scrap rates. Adjusting a flange by a few millimeters can allow an extra row of parts per sheet, lowering per-piece material cost.</p>
+        </div>
+        <div class="f-card">
+          <h3>2. Cut Perimeter &amp; Pierce Count</h3>
+          <p>Fiber laser runtime depends on linear travel speed (slower on thicker stainless steel) plus pierce time for every internal hole, slot, or ventilation louver.</p>
+        </div>
+        <div class="f-card">
+          <h3>3. Secondary Operations (Bending &amp; PEM)</h3>
+          <p>Each CNC press-brake bend station, PEM self-clinching fastener, countersunk hole, or TIG weld seam adds setup and handling time—amortized rapidly as batch quantity scales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Material Density & Process Reference Table -->
+  <section>
+    <div class="container">
+      <h2 class="sec-title">Sheet Metal Density &amp; Laser Cutting Reference Chart</h2>
+      <p class="sec-lead">
+        Standard sheet metal grades stocked in our Ningbo workshop (holding standard laser cutting and forming tolerances within <strong>±0.1 mm</strong>).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Material Grade</th>
+              <th>Density</th>
+              <th>Assist Gas</th>
+              <th>Typical Stock Thickness</th>
+              <th>Common OEM Applications</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cold-Rolled Steel (SPCC / Q235)</strong></td>
+              <td>7.85 g/cm³</td>
+              <td>Oxygen / Nitrogen / Air</td>
+              <td>0.8 mm – 10.0 mm</td>
+              <td>Electrical enclosures, control cabinets, structural brackets, chair frames</td>
+            </tr>
+            <tr>
+              <td><strong>Galvanized Steel (SGCC / SECC)</strong></td>
+              <td>7.85 g/cm³</td>
+              <td>Nitrogen / High-Pressure Air</td>
+              <td>0.8 mm – 3.0 mm</td>
+              <td>Outdoor telecom/battery cabinets, HVAC housings, sub-panels</td>
+            </tr>
+            <tr>
+              <td><strong>304 / 316 Stainless Steel</strong></td>
+              <td>7.93 – 7.98 g/cm³</td>
+              <td>High-Purity Nitrogen (Burr-Free)</td>
+              <td>0.6 mm – 6.0 mm</td>
+              <td>Outdoor wood stoves, smokeless fire pits, BBQ grills, food-grade control boxes</td>
+            </tr>
+            <tr>
+              <td><strong>5052 / 6061 Aluminum Alloy</strong></td>
+              <td>2.70 g/cm³</td>
+              <td>High-Purity Nitrogen</td>
+              <td>1.0 mm – 6.0 mm</td>
+              <td>Lightweight electronic chassis, power supply enclosures, mounting plates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="sec-title">Frequently Asked Questions — Laser Cutting Cost &amp; Weight</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q1: How is sheet metal blank weight calculated?</h3>
+          <p>Flat blank weight equals <strong>Length &times; Width &times; Thickness &times; Material Density</strong>. For example, a 300 mm &times; 200 mm &times; 2.0 mm SPCC steel plate (density 7.85 g/cm³) has a volume of 120 cm³ and weighs <strong>0.942 kg</strong> (2.08 lb).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q2: Why does unit price drop significantly from 10 pcs to 500 pcs?</h3>
+          <p>CAM nesting programming, laser nozzle calibration, press-brake die setup, and powder-coating line color changeovers are fixed setup costs. Spreading those setup costs across 200–2,000 pieces dramatically lowers the per-part price.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q3: How do I get an exact binding quote from Ningbo Shitu Machinery?</h3>
+          <p>Email your 2D flat pattern (<strong>DXF / DWG</strong>) or 3D model (<strong>STEP / IGES / PDF</strong>) to <strong>1783767113@qq.com</strong> with material grade, thickness, surface finish, and quantity. Also try our free <a href="/sheet-metal-bend-calculator" style="color: var(--accent); font-weight: 700;">Sheet Metal Bend Allowance Calculator</a> to check flat blank dimensions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Factory RFQ -->
+  <section id="rfq">
+    <div class="container">
+      <div class="rfq-box">
+        <div class="rfq-info">
+          <h2>Get an Exact Factory Quote from Your DXF / STEP Files</h2>
+          <p>Send your CAD drawings or target part dimensions to Ningbo Shitu Machinery. Direct OEM laser cutting, CNC bending, stamping, welding, and powder coating exported to North America, Europe, Japan, Australia &amp; worldwide.</p>
+          <ul class="contact-list">
+            <li><strong>Source Factory:</strong> Ningbo Shitu Machinery (Fenghua, Ningbo, Zhejiang, China)</li>
+            <li><strong>Direct Email:</strong> <a href="mailto:1783767113@qq.com">1783767113@qq.com</a></li>
+            <li><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/8613777021889" target="_blank" rel="noopener">+86 137 7702 1889</a></li>
+            <li><strong>Standard Precision:</strong> ±0.1 mm CNC Laser Cutting &amp; Press Brake Forming</li>
+          </ul>
+        </div>
+        <form class="rfq-form" action="mailto:1783767113@qq.com" method="post" enctype="text/plain">
+          <strong style="font-size: 1.08rem; color: var(--navy);">Submit Laser Cutting &amp; Fabrication RFQ</strong>
+          <input type="text" name="Company_Name" placeholder="Your Name / Company Name *" required />
+          <input type="email" name="Business_Email" placeholder="Business Email *" required />
+          <input type="text" name="Destination_and_Qty" placeholder="Destination Country &amp; Order Qty (e.g., Germany / USA, 300 pcs)" required />
+          <textarea id="quoteDetails" name="Project_Details" rows="4" placeholder="Paste your estimator summary or specify material, thickness, finish, and CAD file notes..."></textarea>
+          <button type="submit">Send Inquiry to Factory</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; 2026 Ningbo Shitu Machinery (hujianhua.shop). Direct Factory Export to North America, Europe, Asia-Pacific, Australia &amp; Middle East.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/laser-cutting-cost-estimator">Laser Cost Estimator</a>
+      <a href="/sheet-metal-bend-calculator">Bend Calculator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/smokeless-fire-pits">Smokeless Fire Pits</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentUnit = 'mm';
+
+  const MAT_DATA = {
+    spcc:   { name: 'Cold-Rolled Steel (SPCC)', density: 7.85, matUsdPerKg: 1.15, cutFactor: 1.00 },
+    sgcc:   { name: 'Galvanized Steel (SGCC)',  density: 7.85, matUsdPerKg: 1.25, cutFactor: 1.05 },
+    ss304:  { name: '304 Stainless Steel',      density: 7.93, matUsdPerKg: 3.10, cutFactor: 1.35 },
+    ss316:  { name: '316 Stainless Steel',      density: 7.98, matUsdPerKg: 4.30, cutFactor: 1.45 },
+    al5052: { name: '5052/6061 Aluminum',       density: 2.70, matUsdPerKg: 3.85, cutFactor: 1.20 }
+  };
+
+  function setUnit(unit) {
+    if (unit === currentUnit) return;
+    const factor = unit === 'in' ? (1 / 25.4) : 25.4;
+    const dec = unit === 'in' ? 3 : 1;
+    ['length', 'width', 'thickness'].forEach(id => {
+      const el = document.getElementById(id);
+      const val = parseFloat(el.value);
+      if (!isNaN(val)) {
+        el.value = (val * factor).toFixed(dec);
+      }
+      el.step = unit === 'in' ? '0.01' : '1';
+    });
+    if (unit === 'mm') document.getElementById('thickness').step = '0.1';
+    currentUnit = unit;
+    document.getElementById('btn-mm').classList.toggle('active', unit === 'mm');
+    document.getElementById('btn-in').classList.toggle('active', unit === 'in');
+    const tag = '[' + unit + ']';
+    document.getElementById('lbl-l').textContent = tag;
+    document.getElementById('lbl-w').textContent = tag;
+    document.getElementById('lbl-t').textContent = tag;
+    estimateLaser();
+  }
+
+  function setThick(mmVal) {
+    if (currentUnit === 'mm') {
+      document.getElementById('thickness').value = mmVal.toFixed(1);
+    } else {
+      document.getElementById('thickness').value = (mmVal / 25.4).toFixed(3);
+    }
+    estimateLaser();
+  }
+
+  function setQty(q) {
+    document.getElementById('qty').value = q;
+    estimateLaser();
+  }
+
+  function estimateLaser() {
+    const matKey = document.getElementById('material').value;
+    const mat = MAT_DATA[matKey] || MAT_DATA.spcc;
+
+    let L = Math.max(1, parseFloat(document.getElementById('length').value) || 0);
+    let W = Math.max(1, parseFloat(document.getElementById('width').value) || 0);
+    let T = Math.max(0.01, parseFloat(document.getElementById('thickness').value) || 0);
+
+    // Convert internally to mm
+    const L_mm = currentUnit === 'in' ? L * 25.4 : L;
+    const W_mm = currentUnit === 'in' ? W * 25.4 : W;
+    const T_mm = currentUnit === 'in' ? T * 25.4 : T;
+
+    const cutouts = Math.max(0, parseInt(document.getElementById('cutouts').value, 10) || 0);
+    const bends = Math.max(0, parseInt(document.getElementById('bends').value, 10) || 0);
+    const finish = document.getElementById('finish').value;
+    const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
+
+    // Area in m2 and Volume in cm3
+    const area_m2 = (L_mm * W_mm) / 1e6;
+    const vol_cm3 = (L_mm * W_mm * T_mm) / 1000;
+    const part_kg = (vol_cm3 * mat.density) / 1000;
+    const total_kg = part_kg * qty;
+
+    // Estimated cut perimeter in mm (outer perimeter + average 20mm per internal hole)
+    const perim_mm = 2 * (L_mm + W_mm) + cutouts * 20;
+
+    // Material cost with ~18% nesting/kerf factor
+    const matCost = part_kg * mat.matUsdPerKg * 1.18;
+
+    // Laser cutting + pierce cost (scales with perimeter, thickness, and material factor)
+    const thickMult = 0.75 + 0.22 * T_mm;
+    const cutCost = ((perim_mm / 1000) * 0.38 + cutouts * 0.018) * thickMult * mat.cutFactor;
+
+    // Secondary ops (bending + surface finish)
+    const bendCost = bends * (0.14 + 0.03 * T_mm);
+    let finishCost = 0;
+    if (finish === 'brush') finishCost = area_m2 * 2.2 + 0.12;
+    else if (finish === 'powder') finishCost = area_m2 * 4.8 + 0.25;
+    else if (finish === 'anodize') finishCost = area_m2 * 5.5 + 0.30;
+
+    // Setup amortization across batch qty
+    const setupPerPc = 28.0 / Math.pow(qty, 0.72);
+    const qtyDiscount = qty >= 1000 ? 0.84 : (qty >= 500 ? 0.90 : (qty >= 100 ? 0.96 : 1.0));
+
+    const baseUnit = (matCost + cutCost + bendCost + finishCost + setupPerPc) * qtyDiscount;
+    const lowUnit = Math.max(0.15, baseUnit * 0.88);
+    const highUnit = Math.max(0.20, baseUnit * 1.14);
+
+    // Update UI
+    document.getElementById('resUnitCost').textContent = `$${lowUnit.toFixed(2)} – $${highUnit.toFixed(2)}`;
+    document.getElementById('resUnitSub').textContent = `Indicative FOB reference at ${qty.toLocaleString()} pcs`;
+
+    if (currentUnit === 'mm') {
+      document.getElementById('resPartWt').textContent = `${part_kg.toFixed(3)} kg`;
+      document.getElementById('resTotalWt').textContent = `Batch Total: ${total_kg.toFixed(1)} kg (${qty.toLocaleString()} pcs)`;
+      document.getElementById('resArea').textContent = `${area_m2.toFixed(4)} m²`;
+      document.getElementById('resPerim').textContent = `Est. Cut Path: ~${Math.round(perim_mm).toLocaleString()} mm`;
+    } else {
+      const part_lb = part_kg * 2.20462;
+      const total_lb = total_kg * 2.20462;
+      const area_sqft = area_m2 * 10.7639;
+      const perim_in = perim_mm / 25.4;
+      document.getElementById('resPartWt').textContent = `${part_lb.toFixed(3)} lb`;
+      document.getElementById('resTotalWt').textContent = `Batch Total: ${total_lb.toFixed(1)} lb (${qty.toLocaleString()} pcs)`;
+      document.getElementById('resArea').textContent = `${area_sqft.toFixed(3)} ft²`;
+      document.getElementById('resPerim').textContent = `Est. Cut Path: ~${perim_in.toFixed(1)} in`;
+    }
+
+    document.getElementById('resBatchCost').textContent = `$${Math.round(lowUnit * qty).toLocaleString()} – $${Math.round(highUnit * qty).toLocaleString()}`;
+
+    // Cost shares
+    const rawTotal = Math.max(0.01, matCost + cutCost + bendCost + finishCost);
+    const pMat = Math.round((matCost / rawTotal) * 100);
+    const pCut = Math.round((cutCost / rawTotal) * 100);
+    const pOps = Math.max(0, 100 - pMat - pCut);
+    document.getElementById('bdMat').textContent = `~${pMat}%`;
+    document.getElementById('bdCut').textContent = `~${pCut}%`;
+    document.getElementById('bdOps').textContent = `~${pOps}%`;
+  }
+
+  function getSummaryText() {
+    const matText = document.getElementById('material').options[document.getElementById('material').selectedIndex].text;
+    const L = document.getElementById('length').value;
+    const W = document.getElementById('width').value;
+    const T = document.getElementById('thickness').value;
+    const cutouts = document.getElementById('cutouts').value;
+    const bends = document.getElementById('bends').value;
+    const finishText = document.getElementById('finish').options[document.getElementById('finish').selectedIndex].text;
+    const qty = document.getElementById('qty').value;
+    const wt = document.getElementById('resPartWt').textContent;
+    const est = document.getElementById('resUnitCost').textContent;
+    return [
+      `Sheet Metal Laser Cutting Estimate (hujianhua.shop/laser-cutting-cost-estimator):`,
+      `- Material: ${matText}`,
+      `- Flat Blank Size: ${L} x ${W} x ${T} ${currentUnit} (Net Weight: ${wt}/pc)`,
+      `- Features: ${cutouts} internal holes/slots, ${bends} CNC bends, Finish: ${finishText}`,
+      `- Quantity: ${qty} pcs | Indicative Range: ${est}/pc`
+    ].join('\n');
+  }
+
+  function copyEstimate() {
+    const txt = getSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = 'Copy Estimate Summary'; }, 2000);
+      });
+    }
+  }
+
+  function prefillQuote() {
+    document.getElementById('quoteDetails').value = getSummaryText();
+  }
+
+  estimateLaser();
+</script>
+</body>
+</html>
