@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheet Metal DFM Checklist for Laser Cutting &amp; CNC Bending | Ningbo Shitu</title>
+  <meta name="description" content="Interactive Sheet Metal Design for Manufacturability (DFM) checklist for fiber laser cutting and CNC press brake bending. Check minimum hole diameter, hole-to-bend distance, minimum flange length, relief notches, and tolerances (±0.1 mm)." />
+  <link rel="canonical" href="https://hujianhua.shop/sheet-metal-dfm-checklist" />
+  <meta property="og:title" content="Interactive Sheet Metal DFM Checklist (Laser Cutting &amp; CNC Bending) | Ningbo Shitu" />
+  <meta property="og:description" content="Free interactive sheet metal DFM rules &amp; quick parameter checker for minimum flange height, hole-to-bend distance, kerf width, and relief slots—no signup required." />
+  <meta property="og:url" content="https://hujianhua.shop/sheet-metal-dfm-checklist" />
+  <meta property="og:image" content="https://hujianhua.shop/images/custom-sheet-metal-parts.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sheet Metal DFM Checklist for Laser Cutting and CNC Press Brake Bending",
+    "description": "Comprehensive engineering design for manufacturability (DFM) rules covering laser cut hole sizing, minimum flange lengths, hole-to-bend clearances, corner relief notches, and ±0.1 mm production tolerances.",
+    "url": "https://hujianhua.shop/sheet-metal-dfm-checklist",
+    "author": {
+      "@type": "Organization",
+      "name": "Ningbo Shitu Machinery",
+      "url": "https://hujianhua.shop",
+      "email": "1783767113@qq.com",
+      "telephone": "+86-137-7702-1889"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ningbo Shitu Machinery",
+      "url": "https://hujianhua.shop"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --slate: #1e3a5f;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand span { color: #fbbf24; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; font-size: 0.89rem; }
+    .nav-links a:hover, .nav-links a.active { color: #fbbf24; }
+    .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn-nav:hover { background: var(--accent-hover); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 2.06rem;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 880px;
+    }
+
+    /* Quick Rule Calculator Bar */
+    .quick-bar-sec { padding: 36px 0 20px; }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.06);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin: 0;
+    }
+    .quick-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+    input[type="number"], select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+    .rule-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .r-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+    }
+    .r-card.navy {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .r-lbl {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .r-card.navy .r-lbl { color: #fbbf24; }
+    .r-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .r-card.navy .r-val { color: #fff; }
+    .r-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .r-card.navy .r-sub { color: #cbd5e1; }
+
+    /* Interactive Checklist */
+    .chk-section { padding: 28px 0 54px; }
+    .progress-wrap {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .prog-bar-outer {
+      flex: 1;
+      min-width: 220px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .btn-sm {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: var(--slate); }
+    .btn-sm.amber { background: var(--accent); }
+    .btn-sm.amber:hover { background: var(--accent-hover); }
+
+    .chk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .chk-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.04);
+    }
+    .chk-group h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag-pill {
+      font-size: 0.74rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .chk-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 10px;
+      border-radius: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item:hover { background: #f8fafc; }
+    .chk-item.checked { background: #f0fdf4; }
+    .chk-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chk-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .chk-item.checked .chk-title { color: var(--green-text); }
+    .chk-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    section.alt { background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 54px 0; }
+    section.plain { padding: 54px 0; }
+    h2.sec-title {
+      font-size: 1.66rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .sec-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 30px;
+      font-size: 1rem;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 0.91rem; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .svg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .svg-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+    }
+    .svg-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: 10px; }
+    .svg-card svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+    .svg-card p { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+
+    .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .faq-item h3 { color: var(--navy); font-size: 1.03rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--text-muted); font-size: 0.93rem; }
+
+    .rfq-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .rfq-info h2 { color: #fff; text-align: left; margin-bottom: 12px; font-size: 1.62rem; }
+    .rfq-info p { color: #cbd5e1; margin-bottom: 18px; font-size: 0.95rem; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; }
+    .contact-list strong { color: #fbbf24; }
+    .rfq-form {
+      background: #fff;
+      color: var(--text-main);
+      padding: 24px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .rfq-form input, .rfq-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .rfq-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rfq-form button:hover { background: var(--accent-hover); }
+
+    footer {
+      background: #091929;
+      color: #94a3b8;
+      padding: 30px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 920px) {
+      .chk-grid, .svg-grid, .rfq-box { grid-template-columns: 1fr; }
+      .rule-cards { grid-template-columns: repeat(2, 1fr); }
+      .quick-inputs { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rule-cards { grid-template-columns: 1fr; }
+      h1 { font-size: 1.66rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-bar">
+    <a href="/" class="brand">Ningbo <span>Shitu</span> Machinery</a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/sheet-metal-dfm-checklist" class="active">DFM Checklist</a>
+      <a href="/sheet-metal-bend-calculator">Bend Calculator</a>
+      <a href="/laser-cutting-cost-estimator">Laser Cost Estimator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="#rfq" class="btn-nav">Free DFM Review</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Free Engineering DFM Guide &amp; Interactive Pre-Quote Checklist</span>
+      <h1>Sheet Metal DFM Checklist for Laser Cutting &amp; CNC Bending</h1>
+      <p class="hero-sub">
+        Verify your CAD/DXF flat patterns before releasing drawings for production. Check minimum laser-cut hole diameters, hole-to-bend clearances, minimum flange heights, bend relief notches, and ±0.1 mm workshop tolerances—no signup required.
+      </p>
+    </div>
+  </section>
+
+  <!-- Instant DFM Rule Calculator -->
+  <section class="quick-bar-sec">
+    <div class="container">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Instant Sheet Metal DFM Minimum Limit Checker (Enter Your Thickness T)</h2>
+          <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Standard Tolerance: ±0.1 mm</span>
+        </div>
+        <div class="quick-inputs">
+          <div class="form-group">
+            <label for="dfmMat">Sheet Material</label>
+            <select id="dfmMat" onchange="calcDfmLimits()">
+              <option value="steel" selected>Cold-Rolled / Galvanized Steel (SPCC / SGCC)</option>
+              <option value="ss">304 / 316 Stainless Steel</option>
+              <option value="al">5052 / 6061 Aluminum Alloy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dfmThick">Sheet Thickness T [mm]</label>
+            <input type="number" id="dfmThick" value="2.0" step="0.1" min="0.5" max="12" oninput="calcDfmLimits()" />
+          </div>
+          <div class="form-group">
+            <label for="dfmRad">Inside Bend Radius R [mm]</label>
+            <input type="number" id="dfmRad" value="2.0" step="0.1" min="0.2" max="20" oninput="calcDfmLimits()" />
+          </div>
+        </div>
+        <div class="rule-cards">
+          <div class="r-card navy">
+            <div class="r-lbl">Min. Laser Hole Diameter</div>
+            <div class="r-val" id="outHole">≥ 2.00 mm</div>
+            <div class="r-sub">Rule: D ≥ 1.0×T (1.2×T for SS)</div>
+          </div>
+          <div class="r-card navy">
+            <div class="r-lbl">Min. Hole-to-Bend Edge</div>
+            <div class="r-val" id="outHoleBend">≥ 7.00 mm</div>
+            <div class="r-sub">Rule: ≥ 2.5×T + R (prevents ovaling)</div>
+          </div>
+          <div class="r-card">
+            <div class="r-lbl">Min. 90° Flange Height</div>
+            <div class="r-val" id="outFlange">≥ 10.00 mm</div>
+            <div class="r-sub">Rule: ≥ 4×T + R (seats on V-die)</div>
+          </div>
+          <div class="r-card">
+            <div class="r-lbl">Min. Bend Relief Notch</div>
+            <div class="r-val" id="outRelief">2.0 × 4.0 mm</div>
+            <div class="r-sub">Width ≥ 1.0×T · Depth ≥ T + R</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 16-Point DFM Checklist -->
+  <section class="chk-section">
+    <div class="container">
+      <div class="progress-wrap">
+        <div>
+          <strong style="color: var(--navy); font-size: 0.98rem;" id="progText">DFM Readiness: 0 / 16 Checks Completed (0%)</strong>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">Tick off each item as you inspect your STEP / DXF files before requesting a quote.</div>
+        </div>
+        <div class="prog-bar-outer" aria-label="Checklist completion progress">
+          <div class="prog-bar-inner" id="progBar"></div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-sm" onclick="toggleAllChecks(true)">Check All</button>
+          <button type="button" class="btn-sm" onclick="toggleAllChecks(false)">Reset</button>
+          <a href="#rfq" class="btn-sm amber" onclick="exportChecklistToQuote()">Send Checked Summary to Engineer &rarr;</a>
+        </div>
+      </div>
+
+      <div class="chk-grid">
+        <!-- Category 1: Fiber Laser Cutting -->
+        <div class="chk-group">
+          <h3>1. Fiber Laser Cutting Rules <span class="tag-pill">4 Checks</span></h3>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">1.1 Minimum Hole &amp; Slot Width ≥ 1.0×T</span>
+              <span class="chk-desc">Keep laser-cut hole diameters and narrow slots at least equal to sheet thickness (1.2×T for stainless steel) to prevent dross buildup and taper.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">1.2 Minimum Web Spacing Between Cutouts ≥ 1.5×T</span>
+              <span class="chk-desc">Maintain at least 1.5×T (minimum 1.5 mm) between adjacent holes or outer edges to avoid thermal warping during high-speed cutting.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">1.3 Sharp External Corners Rounded (R ≥ 0.5 mm)</span>
+              <span class="chk-desc">Add small corner fillets on exposed outer profiles to eliminate sharp burrs, improve operator safety, and help powder coating adhere evenly.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">1.4 Clean 1:1 DXF Flat Pattern (No Duplicate Lines)</span>
+              <span class="chk-desc">Ensure 2D DXF files contain closed polylines at 1:1 scale with bend centerlines placed on a separate non-cut layer.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Category 2: CNC Press Brake Bending -->
+        <div class="chk-group">
+          <h3>2. CNC Press Brake Bending Rules <span class="tag-pill">4 Checks</span></h3>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">2.1 Inside Bend Radius R ≥ 1.0×T</span>
+              <span class="chk-desc">Specify an inside radius equal to or greater than sheet thickness (especially on 5052/6061 aluminum) to prevent outer-surface cracking.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">2.2 Minimum Flange Length ≥ 4×T + R</span>
+              <span class="chk-desc">Short flanges must span at least half of the lower V-die opening (typically 8×T) so the sheet stays supported without slipping into the die.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">2.3 Consistent Bend Radii Across the Same Part</span>
+              <span class="chk-desc">Keep identical inside bend radii on all bends of a single part so the press brake operator can form the entire part in one V-die setup.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">2.4 Check Return-Flange &amp; U-Channel Tooling Clearance</span>
+              <span class="chk-desc">Verify deep U-channels or Z-bends have sufficient opening width so the return flange does not collide with the upper gooseneck punch.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Category 3: Holes, Slots & Relief Notches -->
+        <div class="chk-group">
+          <h3>3. Holes, Louvers &amp; Bend Reliefs <span class="tag-pill">4 Checks</span></h3>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">3.1 Hole-to-Bend Distance ≥ 2.5×T + R</span>
+              <span class="chk-desc">Holes placed closer than 2.5×T + R from a bend line will stretch into ovals during forming. If closer placement is unavoidable, cut a relief slot.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">3.2 Corner Bend Relief Notches Added on Partial Bends</span>
+              <span class="chk-desc">Whenever a bend terminates next to a flat web, include a relief notch (width ≥ 1.0×T, depth ≥ T + R) to prevent corner tearing and bulging.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">3.3 Countersink Depth Leaves ≥ 0.4 mm Cylindrical Land</span>
+              <span class="chk-desc">Avoid knife-edge countersinks on thin sheets (&lt;1.5 mm); switch to dimple/extruded countersinks when sheet thickness is smaller than screw head height.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">3.4 Louver &amp; Extruded Hole Spacing ≥ 3×T from Bends</span>
+              <span class="chk-desc">Keep stamped cooling louvers and tapped extrusions clear of press-brake clamping zones to prevent crushing formed features.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Category 4: PEM Hardware, Welding & Tolerances -->
+        <div class="chk-group">
+          <h3>4. Hardware, Welding &amp; Tolerances <span class="tag-pill">4 Checks</span></h3>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">4.1 PEM Nut / Standoff Edge Distance Follows Catalog Minima</span>
+              <span class="chk-desc">Keep self-clinching nuts and standoffs far enough from part edges and bend lines so squeezing pressure does not bulge the outer flange.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">4.2 Self-Locating Tabs &amp; Slots Designed for Welded Joints</span>
+              <span class="chk-desc">Add small laser-cut mortise-and-tenon tabs on multi-piece enclosures to speed up TIG/MIG fixture alignment and boost dimensional repeatability.</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">4.3 Powder-Coat Masking &amp; Grounding Studs Called Out</span>
+              <span class="chk-desc">Clearly mark threads, PEM standoffs, or copper earth studs that must be masked prior to electrostatic powder coating (adds ~0.06–0.10 mm film).</span>
+            </span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="dfm-box" onchange="updateProgress()" />
+            <span>
+              <span class="chk-title">4.4 Critical Dimensions Annotated (Standard ±0.1 mm)</span>
+              <span class="chk-desc">Highlight critical mounting hole centers and mating interfaces on your 2D PDF drawing so inspection focuses on functional ±0.1 mm tolerances.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Diagrams + Master DFM Table -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="sec-title">Sheet Metal DFM Design Rules Summary Table</h2>
+      <p class="sec-lead">
+        Standard manufacturing guidelines applied by our engineering team in Fenghua, Ningbo when reviewing customer CAD files.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Design Feature</th>
+              <th>Recommended DFM Rule</th>
+              <th>Risk If Violated</th>
+              <th>Engineering Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Laser-Cut Hole Diameter</strong></td>
+              <td>≥ 1.0×T (Steel / Al)<br>≥ 1.2×T (304/316 SS)</td>
+              <td>Excessive dross, tapered hole wall, incomplete pierce</td>
+              <td>Enlarge hole diameter or drill/ream post-laser for tiny precision pins</td>
+            </tr>
+            <tr>
+              <td><strong>Hole-to-Bend Line Distance</strong></td>
+              <td>≥ 2.5×T + Inside Radius (R)</td>
+              <td>Hole pulls into the die radius and deforms into an oval</td>
+              <td>Move hole outward or add a crescent relief slot along the bend line</td>
+            </tr>
+            <tr>
+              <td><strong>Minimum 90° Flange Length</strong></td>
+              <td>≥ 4.0×T + Inside Radius (R)</td>
+              <td>Part slips into V-die opening, causing angle error or marring</td>
+              <td>Extend flange length or add temporary sacrificial tab trimmed post-bend</td>
+            </tr>
+            <tr>
+              <td><strong>Bend Relief Notch Size</strong></td>
+              <td>Width ≥ 1.0×T<br>Depth ≥ T + R</td>
+              <td>Sheet metal tears or bulges outward at the bend corner</td>
+              <td>Add rectangular or round-end laser relief slot at bend termination</td>
+            </tr>
+            <tr>
+              <td><strong>Overall Forming Tolerance</strong></td>
+              <td>Standard <strong>±0.1 mm</strong> on laser &amp; bent features</td>
+              <td>Over-tightening non-critical bends increases fixture cost</td>
+              <td>Apply ±0.1 mm to functional interfaces and standard ISO 2768-m elsewhere</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline Vector SVG Visual Diagrams -->
+      <div class="svg-grid">
+        <div class="svg-card">
+          <h4>Diagram A: Minimum Hole-to-Bend Distance (≥ 2.5×T + R)</h4>
+          <svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimum hole to bend line distance diagram">
+            <rect x="0" y="0" width="420" height="175" fill="#f8fafc" rx="8" />
+            <!-- Sheet profile -->
+            <path d="M 45 130 L 245 130 A 38 38 0 0 0 283 92 L 283 28 L 263 28 L 263 92 A 18 18 0 0 1 245 110 L 45 110 Z" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+            <!-- Safe Hole -->
+            <rect x="115" y="110" width="26" height="20" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+            <line x1="128" y1="102" x2="128" y2="138" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,2" />
+            <!-- Tangent line -->
+            <line x1="245" y1="90" x2="245" y2="152" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3" />
+            <!-- Dimension arrow -->
+            <line x1="141" y1="146" x2="245" y2="146" stroke="#0f2942" stroke-width="1.6" />
+            <polygon points="141,146 148,142 148,150" fill="#0f2942" />
+            <polygon points="245,146 238,142 238,150" fill="#0f2942" />
+            <text x="150" y="162" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942">Min. Dist ≥ 2.5×T + R</text>
+            <text x="98" y="96" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#166534">Safe Hole Zone</text>
+            <text x="292" y="72" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f2942">Flange ≥ 4×T+R</text>
+          </svg>
+          <p>Keeping holes at least 2.5×T + R past the bend tangent line prevents hole distortion on the V-die shoulder.</p>
+        </div>
+
+        <div class="svg-card">
+          <h4>Diagram B: Bend Relief Notch Geometry (Flat Pattern)</h4>
+          <svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet metal bend relief notch flat pattern diagram">
+            <rect x="0" y="0" width="420" height="175" fill="#f8fafc" rx="8" />
+            <!-- Flat blank with relief notch -->
+            <path d="M 55 35 L 225 35 L 225 78 L 245 78 L 245 55 L 365 55 L 365 140 L 55 140 Z" fill="#cbd5e1" stroke="#0f2942" stroke-width="2" />
+            <!-- Bend line -->
+            <line x1="235" y1="35" x2="235" y2="140" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+            <!-- Highlight notch -->
+            <rect x="225" y="55" width="20" height="23" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="120" y="95" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942">Web / Base</text>
+            <text x="275" y="102" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f2942">Bent Flange</text>
+            <text x="242" y="26" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#b45309">Bend Line</text>
+            <text x="252" y="48" font-family="sans-serif" font-size="10" font-weight="bold" fill="#92400e">Relief Notch (W ≥ T, D ≥ T+R)</text>
+          </svg>
+          <p>Laser-cut relief slots eliminate corner tearing when only part of an edge is bent upward.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="plain">
+    <div class="container">
+      <h2 class="sec-title">Frequently Asked Questions — Sheet Metal DFM</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q1: Will Ningbo Shitu Machinery review our STEP or DXF files for DFM issues before production?</h3>
+          <p>Yes. Every custom sheet metal inquiry receives a complimentary engineering DFM review covering bend sequence, V-die clearance, PEM fastener spacing, and flat-pattern K-factor compensation before cutting any metal.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q2: What is your standard tolerance for laser-cut and CNC-bent parts?</h3>
+          <p>We hold standard laser cutting and CNC press-brake forming tolerances within <strong>±0.1 mm</strong> on critical dimensions, supported by in-house tooling, stamping, hydraulic forming, and TIG/MIG welding.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q3: Which engineering tools can I use alongside this DFM checklist?</h3>
+          <p>Use our free <a href="/sheet-metal-bend-calculator" style="color: var(--accent); font-weight: 700;">Sheet Metal Bend Allowance Calculator</a> to compute exact flat blank lengths and our <a href="/laser-cutting-cost-estimator" style="color: var(--accent); font-weight: 700;">Laser Cutting Cost Estimator</a> to check part weight and batch cost ranges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Factory RFQ -->
+  <section id="rfq" style="padding-top: 10px;">
+    <div class="container">
+      <div class="rfq-box">
+        <div class="rfq-info">
+          <h2>Submit Your CAD / DXF Drawings for a Free DFM Review</h2>
+          <p>Send your 2D/3D CAD files to Ningbo Shitu Machinery. Direct OEM laser cutting, CNC bending, stamping, welding, and powder coating exported to North America, Europe, Japan, Australia &amp; worldwide.</p>
+          <ul class="contact-list">
+            <li><strong>Source Factory:</strong> Ningbo Shitu Machinery (Fenghua, Ningbo, Zhejiang, China)</li>
+            <li><strong>Direct Email:</strong> <a href="mailto:1783767113@qq.com">1783767113@qq.com</a></li>
+            <li><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/8613777021889" target="_blank" rel="noopener">+86 137 7702 1889</a></li>
+            <li><strong>Precision Standard:</strong> ±0.1 mm CNC Laser Cutting &amp; Press Brake Forming</li>
+          </ul>
+        </div>
+        <form class="rfq-form" action="mailto:1783767113@qq.com" method="post" enctype="text/plain">
+          <strong style="font-size: 1.08rem; color: var(--navy);">Request Engineering DFM Review &amp; Quote</strong>
+          <input type="text" name="Company_Name" placeholder="Your Name / Company Name *" required />
+          <input type="email" name="Business_Email" placeholder="Business Email *" required />
+          <input type="text" name="Destination_and_Qty" placeholder="Destination Country &amp; Estimated Qty (e.g., Germany / USA)" required />
+          <textarea id="quoteDetails" name="Project_Details" rows="4" placeholder="Paste your DFM checklist summary or specify material, thickness, finish, and STEP/DXF file notes..."></textarea>
+          <button type="submit">Send Inquiry to Factory</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; 2026 Ningbo Shitu Machinery (hujianhua.shop). Direct Factory Export to North America, Europe, Asia-Pacific, Australia &amp; Middle East.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/custom-sheet-metal">Sheet Metal</a>
+      <a href="/sheet-metal-dfm-checklist">DFM Checklist</a>
+      <a href="/sheet-metal-bend-calculator">Bend Calculator</a>
+      <a href="/laser-cutting-cost-estimator">Laser Cost Estimator</a>
+      <a href="/outdoor-wood-stoves">Wood Stoves</a>
+      <a href="/bbq-grills">BBQ Grills</a>
+      <a href="/fitness-chair-frames">Chair &amp; Gym Frames</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function calcDfmLimits() {
+    const mat = document.getElementById('dfmMat').value;
+    const T = Math.max(0.1, parseFloat(document.getElementById('dfmThick').value) || 0);
+    const R = Math.max(0, parseFloat(document.getElementById('dfmRad').value) || 0);
+
+    const holeMult = mat === 'ss' ? 1.2 : 1.0;
+    const minHole = T * holeMult;
+    const minHoleBend = 2.5 * T + R;
+    const minFlange = 4.0 * T + R;
+    const reliefW = T;
+    const reliefD = T + R;
+
+    document.getElementById('outHole').textContent = `≥ ${minHole.toFixed(2)} mm`;
+    document.getElementById('outHoleBend').textContent = `≥ ${minHoleBend.toFixed(2)} mm`;
+    document.getElementById('outFlange').textContent = `≥ ${minFlange.toFixed(2)} mm`;
+    document.getElementById('outRelief').textContent = `${reliefW.toFixed(1)} × ${reliefD.toFixed(1)} mm`;
+  }
+
+  function updateProgress() {
+    const boxes = document.querySelectorAll('.dfm-box');
+    let checked = 0;
+    boxes.forEach(b => {
+      const parent = b.closest('.chk-item');
+      if (b.checked) {
+        checked++;
+        if (parent) parent.classList.add('checked');
+      } else {
+        if (parent) parent.classList.remove('checked');
+      }
+    });
+    const total = boxes.length;
+    const pct = Math.round((checked / total) * 100);
+    document.getElementById('progText').textContent = `DFM Readiness: ${checked} / ${total} Checks Completed (${pct}%)`;
+    document.getElementById('progBar').style.width = pct + '%';
+  }
+
+  function toggleAllChecks(state) {
+    document.querySelectorAll('.dfm-box').forEach(b => { b.checked = state; });
+    updateProgress();
+  }
+
+  function exportChecklistToQuote() {
+    const mat = document.getElementById('dfmMat').options[document.getElementById('dfmMat').selectedIndex].text;
+    const T = document.getElementById('dfmThick').value;
+    const R = document.getElementById('dfmRad').value;
+    const boxes = document.querySelectorAll('.dfm-box');
+    let checked = 0;
+    boxes.forEach(b => { if (b.checked) checked++; });
+    document.getElementById('quoteDetails').value = [
+      `Sheet Metal DFM Pre-Quote Check (hujianhua.shop/sheet-metal-dfm-checklist):`,
+      `- Material: ${mat}, Thickness T = ${T} mm, Inside Radius R = ${R} mm`,
+      `- DFM Checklist Progress: ${checked} / ${boxes.length} items verified`,
+      `- Requesting complimentary DFM review & quotation for attached CAD/DXF drawings.`
+    ].join('\n');
+  }
+
+  calcDfmLimits();
+  updateProgress();
+</script>
+</body>
+</html>
