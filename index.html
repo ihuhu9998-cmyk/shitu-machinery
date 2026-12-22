@@ -51,7 +51,7 @@ input,select,textarea{min-height:48px}
 <div class="flex items-center gap-2">
 <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold cursor-pointer">
 <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-<span id="langToggleText">English</span></button>
+<span id="langToggleText">English</span></button><div id="google_translate_element" style="display:inline-block"></div>
 <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-full text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </div>
 </div>
@@ -505,5 +505,5 @@ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writ
 });
 renderFilters(); renderProducts(); renderCaps();
 </script>
-<div id="google_translate_element" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#fff;border-radius:8px;padding:4px"></div><script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"zh-CN",includedLanguages:"en,de,fr,es,ja,ko,ru,ar,pt,it,nl,pl,tr,vi,th,id,hi",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element")}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"zh-CN",includedLanguages:"en,de,fr,es,ja,ko,ru,ar,pt,it,nl,pl,tr,vi,th,id,hi",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element")}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body>
 </html>
