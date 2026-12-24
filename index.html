@@ -513,13 +513,13 @@ renderFilters(); renderProducts(); renderCaps();
 <p class="text-center text-slate-300 mt-2">GLOBAL SERVICE MARKETS & APPLICATIONS</p>
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8" id="apps"></div>
 <p class="text-center text-slate-300 mt-8">产品长期出口北美、欧洲及亚太市场，严格遵守客户 NDA 保密协议，支持 OEM/ODM 来图来样定制。</p>
-<h2 class="text-3xl font-black text-white text-center mt-14">车间实力与质检交付</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8" id="shop"></div>
+<h2 class="text-3xl font-black text-white text-center mt-14">核心钣金加工工艺流程（示意图）</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8" id="shop"></div><p class="text-slate-400 text-sm mt-4">*以上为标准工艺示意图，实际工厂实拍及设备清单请联系客服获取，欢迎预约实地/视频验厂。</p>
 </div><script>
 const A=[["⚡","新能源储能设备"],["🔥","户外烧烤与柴火炉"],["🏋️","商用/家用健身器材"],["🔩","重型物流紧固五金"],["🤖","自动化设备外壳"],["🧩","非标钣金结构件"]];
 document.getElementById('apps').innerHTML=A.map(x=>`<div class="rounded-2xl p-6 text-center" style="background:#122c52"><div class="text-4xl">${x[0]}</div><div class="text-white font-bold mt-3">${x[1]}</div></div>`).join('');
 const S=["激光切割车间","数控折弯工序","焊接与打磨","表面喷塑处理","卡尺/首件质检","成品打包发货","车间全景","仓储发货"];
-document.getElementById('shop').innerHTML=S.map((t,i)=>i==0?`<img src="images/workshop-laser.jpg" alt="${t}" class="rounded-2xl h-40 w-full object-cover">`:`<div class="rounded-2xl h-40 flex items-center justify-center text-slate-600 font-bold" style="background:#cbd5e1">${t}</div>`).join('');
+const IM=['workshop-laser','workshop-bending','workshop-welding','workshop-coating','workshop-qc','workshop-packing','workshop-overview','workshop-warehouse'];document.getElementById('shop').innerHTML=S.map((t,i)=>`<figure><img src="images/${IM[i]}.jpg" alt="${t}" class="rounded-2xl h-40 w-full object-cover"><figcaption class="text-white text-center mt-2">${t}</figcaption></figure>`).join('');
 </script></section>
 </body>
 </html>
