@@ -519,7 +519,7 @@ renderFilters(); renderProducts(); renderCaps();
 const A=[["⚡","新能源储能设备"],["🔥","户外烧烤与柴火炉"],["🏋️","商用/家用健身器材"],["🔩","重型物流紧固五金"],["🤖","自动化设备外壳"],["🧩","非标钣金结构件"]];
 document.getElementById('apps').innerHTML=A.map(x=>`<div class="rounded-2xl p-6 text-center" style="background:#122c52"><div class="text-4xl">${x[0]}</div><div class="text-white font-bold mt-3">${x[1]}</div></div>`).join('');
 const S=["激光切割车间","数控折弯工序","焊接与打磨","表面喷塑处理","卡尺/首件质检","成品打包发货","车间全景","仓储发货"];
-document.getElementById('shop').innerHTML=S.map(t=>`<div class="rounded-2xl h-40 flex items-center justify-center text-slate-600 font-bold" style="background:#cbd5e1">${t}</div>`).join('');
+document.getElementById('shop').innerHTML=S.map((t,i)=>i==0?`<img src="images/workshop-laser.jpg" alt="${t}" class="rounded-2xl h-40 w-full object-cover">`:`<div class="rounded-2xl h-40 flex items-center justify-center text-slate-600 font-bold" style="background:#cbd5e1">${t}</div>`).join('');
 </script></section>
 </body>
 </html>
