@@ -522,16 +522,16 @@ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writ
 renderFilters(); renderProducts(); renderCaps();
 </script>
 <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"zh-CN",includedLanguages:"en,de,fr,es,ja,ko,ru,ar,pt,it,nl,pl,tr,vi,th,id,hi",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element")}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script><section class="py-14" style="background:#0a1f3d"><div class="max-w-7xl mx-auto px-4">
-<h2 class="text-3xl font-black text-white text-center">服务全球工业制造与定制钣金应用领域</h2>
+<h2 class="text-3xl font-black text-white text-center">服务全球工业制造与定制钣金应用领域<br><span class="text-lg text-slate-300">Global Markets & Applications</span></h2>
 <p class="text-center text-slate-300 mt-2">GLOBAL SERVICE MARKETS & APPLICATIONS</p>
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8" id="apps"></div>
 <p class="text-center text-slate-300 mt-8">产品长期出口北美、欧洲及亚太市场，严格遵守客户 NDA 保密协议，支持 OEM/ODM 来图来样定制。</p>
-<h2 class="text-3xl font-black text-white text-center mt-14">核心钣金加工工艺流程（示意图）</h2>
+<h2 class="text-3xl font-black text-white text-center mt-14">核心钣金加工工艺流程（示意图）<br><span class="text-lg text-slate-300">Core Sheet Metal Process (Illustration)</span></h2>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8" id="shop"></div><p class="text-slate-400 text-sm mt-4">*以上为标准工艺示意图，实际工厂实拍及设备清单请联系客服获取，欢迎预约实地/视频验厂。</p>
 </div><script>
-const A=[["⚡","新能源储能设备"],["🔥","户外烧烤与柴火炉"],["🏋️","商用/家用健身器材"],["🔩","重型物流紧固五金"],["🤖","自动化设备外壳"],["🧩","非标钣金结构件"]];
+const A=[["⚡","新能源储能设备<br>Energy Storage"],["🔥","户外烧烤与柴火炉<br>BBQ & Wood Stoves"],["🏋️","商用/家用健身器材<br>Fitness Equipment"],["🔩","重型物流紧固五金<br>Logistics Hardware"],["🤖","自动化设备外壳<br>Automation Enclosures"],["🧩","非标钣金结构件<br>Custom Sheet Metal"]];
 document.getElementById('apps').innerHTML=A.map(x=>`<div class="rounded-2xl p-6 text-center" style="background:#122c52"><div class="text-4xl">${x[0]}</div><div class="text-white font-bold mt-3">${x[1]}</div></div>`).join('');
-const S=["激光切割车间","数控折弯工序","焊接与打磨","表面喷塑处理","卡尺/首件质检","成品打包发货","车间全景","仓储发货"];
+const S=["激光切割车间<br>Laser Cutting","数控折弯工序<br>CNC Bending","焊接与打磨<br>Welding & Grinding","表面喷塑处理<br>Powder Coating","卡尺/首件质检<br>Quality Inspection","成品打包发货<br>Packing & Shipping","车间全景<br>Workshop Overview","仓储发货<br>Warehouse"];
 const IM=['workshop-laser','workshop-bending','workshop-welding','workshop-coating','workshop-qc','workshop-packing','workshop-overview','workshop-warehouse'];document.getElementById('shop').innerHTML=S.map((t,i)=>`<figure><img src="images/${IM[i]}.jpg" alt="${t}" class="rounded-2xl h-40 w-full object-cover"><figcaption class="text-white text-center mt-2">${t}</figcaption></figure>`).join('');
 </script></section>
 </body>
