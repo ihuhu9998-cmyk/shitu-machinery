@@ -378,7 +378,7 @@
         <h2 class="sec-title" data-i18n="procTitle">从图纸到出货的一站式流程</h2>
         <p class="sec-desc" data-i18n="procDesc">严格规范的 5 步协作机制，确保每一批定制件精准落地、准时交付。</p>
       </div>
-      <img src="images/process-flow.jpg" alt="One-Stop Process from Drawing to Delivery" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:28px;" /><div class="trust-bar">
+      <img id="process-img" src="images/process-zh.jpg" alt="One-Stop Process from Drawing to Delivery" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:28px;" /><div class="trust-bar">
         <div class="trust-items">
           <div><span>✓</span><b data-i18n="pt1">支持来图来样定制</b></div>
           <div><span>✓</span><b data-i18n="pt2">签署 NDA 保密协议</b></div>
@@ -722,6 +722,8 @@
 
     let currentLang = 'zh';
     function setLang(lang) {
+      const processImg = document.getElementById('process-img');
+      if (processImg) { processImg.src = lang === 'en' ? 'images/process-en.jpg' : 'images/process-zh.jpg'; }
       currentLang = lang;
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
