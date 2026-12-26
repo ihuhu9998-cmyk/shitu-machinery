@@ -262,7 +262,7 @@
       .form-btns .btn { width: 100%; }
       .footer-grid { grid-template-columns: 1fr; gap: 24px; }
     }
-  </style>
+  .eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.ph{aspect-ratio:4/3;background:#E2E8F0;color:#64748B;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;padding:12px}.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.logo-ph{aspect-ratio:3/1;background:#E2E8F0;color:#64748B;display:flex;align-items:center;justify-content:center;border-radius:8px}.tags{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.tag{background:#EFF6FF;color:#1D4ED8;padding:8px 14px;border-radius:999px}@media(max-width:1024px){.eq-grid{grid-template-columns:repeat(2,1fr)}.logo-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.eq-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -276,7 +276,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#top" data-i18n="navHome">首页</a>
         <a href="#products" data-i18n="navProducts">核心产品</a>
-        <a href="#process" data-i18n="navProcess">合作流程</a>
+        <a href="#equipment" data-i18n="navEquipment">设备实力</a><a href="#partners" data-i18n="navPartners">客户合作</a><a href="#process" data-i18n="navProcess">合作流程</a>
         <a href="#qc" data-i18n="navQC">品质控制</a>
         <a href="#packaging" data-i18n="navPack">包装物流</a>
         <a href="#contact" data-i18n="navContact">在线询盘</a>
@@ -371,7 +371,7 @@
   </section>
 
   <!-- Cooperation Process -->
-  <section class="bg-light" id="process">
+<section class="bg-light" id="equipment"><div class="container"><h2 data-i18n="eqTitle">生产设备</h2><div class="eq-grid"><div class="card"><img src="images/equip-laser.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px" alt="Fiber Laser Cutter"><div class="card-body"><h3 data-i18n="eq1t">光纤激光切割机</h3><p data-i18n="eq1d">幅面 / 功率 / 精度 ±0.1mm</p></div></div><div class="card"><img src="images/equip-bending.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px" alt="CNC Press Brake"><div class="card-body"><h3 data-i18n="eq2t">数控折弯机</h3><p data-i18n="eq2d">吨位 / 折弯长度 / 角度一致性</p></div></div><div class="card"><img src="images/equip-welding.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px" alt="Welding Station"><div class="card-body"><h3 data-i18n="eq3t">精密焊接工作站</h3><p data-i18n="eq3d">氩弧焊 / 二保焊 / 机器人焊接</p></div></div><div class="card"><img src="images/equip-coating.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px" alt="Powder Coating and QC"><div class="card-body"><h3 data-i18n="eq4t">静电喷塑流水线 & 检测</h3><p data-i18n="eq4d">户外耐候涂层 / 出货全检</p></div></div></div></div></section><section class="bg-white" id="partners"><div class="container"><h2 data-i18n="ptTitle">客户合作</h2><p data-i18n="ptDesc">产品远销北美、欧洲、日本、澳大利亚等市场，支持 OEM / ODM 长期稳定供货。</p><div class="tags"><span class="tag" data-i18n="tag1">储能设备</span><span class="tag" data-i18n="tag2">户外炉具</span><span class="tag" data-i18n="tag3">健身与按摩椅支架</span><span class="tag" data-i18n="tag4">工业机箱机柜</span></div></div></section>  <section class="bg-light" id="process">
     <div class="container">
       <div class="sec-head">
         <span class="sec-pill" data-i18n="procPill">服务与合作流程</span>
@@ -624,7 +624,7 @@
         pageTitle: "宁波诗图机械 | 精密钣金加工与 OEM/ODM 源头工厂",
         brandName: "宁波诗图机械",
         brandNameFull: "宁波诗图机械制造有限公司",
-        navHome: "首页", navProducts: "核心产品", navProcess: "合作流程", navQC: "品质控制", navPack: "包装物流", navContact: "在线询盘", navQuoteBtn: "获取报价",
+        navHome: "首页",navEquipment:"设备实力",navPartners:"客户合作",eqTitle:"生产设备",eq1t:"光纤激光切割机",eq1d:"幅面 / 功率 / 精度 ±0.1mm",eq2t:"数控折弯机",eq2d:"吨位 / 折弯长度 / 角度一致性",eq3t:"精密焊接工作站",eq3d:"氩弧焊 / 二保焊 / 机器人焊接",eq4t:"静电喷塑流水线 & 检测",eq4d:"户外耐候涂层 / 出货全检",ptTitle:"客户合作",ptDesc:"产品远销北美、欧洲、日本、澳大利亚等市场，支持 OEM / ODM 长期稳定供货。",tag1:"储能设备",tag2:"户外炉具",tag3:"健身与按摩椅支架",tag4:"工业机箱机柜", navProducts: "核心产品", navProcess: "合作流程", navQC: "品质控制", navPack: "包装物流", navContact: "在线询盘", navQuoteBtn: "获取报价",
         heroBadge: "源头制造工厂 · 支持 OEM / ODM 来图来样定制",
         heroTitle: "值得信赖的源头定制钣金工厂",
         heroSub: "Ningbo Shitu Machinery Co., Ltd. · 始于 2014",
@@ -673,7 +673,7 @@
         pageTitle: "Custom Sheet Metal Fabrication & OEM Manufacturer | Ningbo Shitu",
         brandName: "Ningbo Shitu",
         brandNameFull: "Ningbo Shitu Machinery Co., Ltd.",
-        navHome: "Home", navProducts: "Products", navProcess: "Process", navQC: "Quality", navPack: "Logistics", navContact: "Contact", navQuoteBtn: "Get a Quote",
+        navHome: "Home",navEquipment:"Equipment",navPartners:"Partners",eqTitle:"Equipment",eq1t:"Fiber Laser Cutter",eq1d:"Bed size / Power / ±0.1mm accuracy",eq2t:"CNC Press Brake",eq2d:"Tonnage / Bending length / Angle consistency",eq3t:"Welding Station",eq3d:"TIG / MIG / Robotic welding",eq4t:"Powder Coating & QC",eq4d:"Outdoor coating / Final inspection",ptTitle:"Clients & Partners",ptDesc:"Products shipped to North America, Europe, Japan and Australia. OEM / ODM long-term supply.",tag1:"ESS Cabinets",tag2:"Outdoor BBQ & Stoves",tag3:"Fitness & Massage Frames",tag4:"Industrial Enclosures", navProducts: "Products", navProcess: "Process", navQC: "Quality", navPack: "Logistics", navContact: "Contact", navQuoteBtn: "Get a Quote",
         heroBadge: "Direct Factory · OEM / ODM Custom to Drawings",
         heroTitle: "Your Reliable Sheet Metal Fabrication Partner",
         heroSub: "Ningbo Shitu Machinery Co., Ltd. · Established in 2014",
