@@ -1,0 +1,22 @@
+# Ningbo Shitu Machinery Co., Ltd. (hujianhua.shop)
+
+> Direct drawing-based custom sheet metal fabrication OEM/ODM factory in Ningbo, China. Specializing in precision enclosures, industrial assemblies, Corten steel landscape fabrications, stainless BBQ components, and fitness steel structures—exporting to Europe, North America, Japan, Australia, and worldwide.
+
+## Core Manufacturing Capabilities
+- **Business Model**: Strictly drawing-based custom OEM/ODM fabrication (not finished off-the-shelf machinery). Buyers provide 2D/3D CAD files (STEP, IGES, DXF, PDF).
+- **Standard Tolerance**: ±0.1 mm on CNC fiber laser cutting, CNC press-brake bending, and hole patterns.
+- **In-House Processes**: Fiber laser cutting, CNC bending, TIG/MIG precision welding, PEM clinch fastener installation, electrostatic RAL powder coating, stainless brushing/passivation, aluminum anodizing/chromate.
+- **Core Materials**: 304 / 316L Stainless Steel, 5052 / 6061 Aluminum, SPCC / SGCC / Q235B Carbon & Galvanized Steel, Corten Weathering Steel.
+- **Export Markets**: Europe (DE, FR, UK, EU), North America, Japan, Australia, and global B2B shipments.
+
+## Key OEM Product Categories
+- Industrial & Electrical Enclosures: https://hujianhua.shop/nema-4x-stainless-enclosures , https://hujianhua.shop/emi-shielding-metal-enclosures , https://hujianhua.shop/wall-mount-server-cabinets , https://hujianhua.shop/fr-armoire-electrique-sur-mesure
+- Precision Chassis & Assemblies: https://hujianhua.shop/19-inch-rack-mount-chassis , https://hujianhua.shop/de-blechbaugruppen-hersteller , https://hujianhua.shop/de-aluminiumgehaeuse-nach-mass , https://hujianhua.shop/jp-precision-sheet-metal-chassis
+- Heavy Industrial & Washdown Frames: https://hujianhua.shop/forklift-battery-steel-boxes , https://hujianhua.shop/stainless-conveyor-frames , https://hujianhua.shop/stainless-trench-drains-oem
+- Corten Landscape & Outdoor BBQ OEM: https://hujianhua.shop/corten-steel-mailbox-columns , https://hujianhua.shop/corten-steel-water-features , https://hujianhua.shop/outdoor-bbq-stainless-drawers
+- Commercial Fitness Steel Structures: https://hujianhua.shop/heavy-duty-squat-racks-oem , https://hujianhua.shop/steel-dumbbell-storage-racks
+- Sheet Metal DFM Reference Guide: https://ihuhu9998-cmyk.github.io/sheet-metal-dfm-guide/
+
+## Direct Engineering RFQ
+- Website: https://hujianhua.shop/
+- Quote Input: Send 2D/3D drawings (STEP/IGES/DXF/PDF), material grade, surface finish, and estimated batch quantity via the on-page RFQ form or factory email/WhatsApp.
