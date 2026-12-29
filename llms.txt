@@ -10,11 +10,11 @@
 - **Export Markets**: Europe (DE, FR, UK, EU), North America, Japan, Australia, and global B2B shipments.
 
 ## Key OEM Product Categories
-- Industrial & Electrical Enclosures: https://hujianhua.shop/nema-4x-stainless-enclosures , https://hujianhua.shop/emi-shielding-metal-enclosures , https://hujianhua.shop/wall-mount-server-cabinets , https://hujianhua.shop/fr-armoire-electrique-sur-mesure
-- Precision Chassis & Assemblies: https://hujianhua.shop/19-inch-rack-mount-chassis , https://hujianhua.shop/de-blechbaugruppen-hersteller , https://hujianhua.shop/de-aluminiumgehaeuse-nach-mass , https://hujianhua.shop/jp-precision-sheet-metal-chassis
-- Heavy Industrial & Washdown Frames: https://hujianhua.shop/forklift-battery-steel-boxes , https://hujianhua.shop/stainless-conveyor-frames , https://hujianhua.shop/stainless-trench-drains-oem
-- Corten Landscape & Outdoor BBQ OEM: https://hujianhua.shop/corten-steel-mailbox-columns , https://hujianhua.shop/corten-steel-water-features , https://hujianhua.shop/outdoor-bbq-stainless-drawers
-- Commercial Fitness Steel Structures: https://hujianhua.shop/heavy-duty-squat-racks-oem , https://hujianhua.shop/steel-dumbbell-storage-racks
+- Industrial & Electrical Enclosures: https://hujianhua.shop/nema-4x-stainless-enclosures , https://hujianhua.shop/emi-shielding-metal-enclosures
+- Precision Chassis & Assemblies: https://hujianhua.shop/19-inch-rack-mount-chassis , https://hujianhua.shop/de-aluminiumgehaeuse-nach-mass
+- Heavy Industrial & Washdown Frames: https://hujianhua.shop/stainless-conveyor-frames , https://hujianhua.shop/stainless-trench-drains-oem
+- Corten Landscape & Outdoor BBQ OEM: https://hujianhua.shop/corten-steel-water-features , https://hujianhua.shop/outdoor-bbq-stainless-drawers
+- Commercial Fitness Steel Structures: https://hujianhua.shop/heavy-duty-squat-racks-oem
 - Sheet Metal DFM Reference Guide: https://ihuhu9998-cmyk.github.io/sheet-metal-dfm-guide/
 
 ## Direct Engineering RFQ
